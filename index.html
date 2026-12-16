@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071421">
+  <meta name="description" content="10 interaktīvi jautājumi par ES Mākslīgā intelekta aktu un augsta riska MI sistēmām.">
+  <title>Izmantojam, bet droši! · MI viktorīna</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #f0f7ff;
+      background: #071421;
+      --muted: #afc5d8;
+      --cyan: #92dbff;
+      --border: #2a4962;
+      --green: #83f0c2;
+      --pink: #ffb3bd;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      min-width: 280px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 9% 29%, #12334d 0%, transparent 42%),
+        radial-gradient(ellipse at 84% 12%, #102d47 0%, transparent 38%),
+        linear-gradient(145deg, #091824 15%, #06121f 72%, #0b1c2d);
+    }
+
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background-image: linear-gradient(#83c7f411 1px, transparent 1px),
+                        linear-gradient(90deg, #83c7f411 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at 19% 34%, #000, transparent 72%);
+      pointer-events: none;
+    }
+
+    body { isolation: isolate; }
+    button, summary { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: var(--cyan); text-underline-offset: 0.22em; }
+    a:hover { color: #def5ff; }
+    :focus-visible { outline: 3px solid #bdeaff; outline-offset: 4px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.73fr) minmax(0, 1.27fr);
+      column-gap: clamp(32px, 6vw, 95px);
+      align-items: start;
+      width: min(1190px, calc(100% - 88px));
+      margin-inline: auto;
+      padding-block: clamp(55px, 12vh, 132px) 28px;
+    }
+
+    .intro { padding-top: 21px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--cyan);
+      font: 650 0.72rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      flex: 0 0 7px;
+      border-radius: 50%;
+      background: #8edcff;
+      box-shadow: 0 0 16px #72caff;
+      content: "";
+    }
+
+    h1 {
+      margin: 18px 0 19px;
+      font-size: clamp(2.6rem, 5.3vw, 5.15rem);
+      line-height: 0.99;
+      letter-spacing: -0.07em;
+      font-weight: 790;
+    }
+
+    h1 span { display: block; color: var(--cyan); }
+    .lede { max-width: 31ch; margin: 0; color: #d3e2ef; font-size: 1.05rem; line-height: 1.62; }
+
+    .radar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: min(100%, 334px);
+      aspect-ratio: 1.47;
+      margin: 27px 0 0 -7px;
+      pointer-events: none;
+    }
+    .radar-ring {
+      position: absolute;
+      width: 59%;
+      aspect-ratio: 1;
+      border: 1px solid #70c4f342;
+      border-radius: 50%;
+      background: radial-gradient(circle, #4cb5fb16, transparent 69%);
+      box-shadow: 0 0 40px #4ba8ff15, inset 0 0 30px #4ba8ff12;
+    }
+    .radar-ring::before, .radar-ring::after {
+      position: absolute;
+      inset: 14%;
+      content: "";
+      border: 1px solid #7bcfff35;
+      border-radius: inherit;
+    }
+    .radar-ring::after { inset: 31%; }
+    .radar-sweep {
+      position: absolute;
+      width: 59%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: conic-gradient(from 25deg, transparent 0 74%, #73cfff0a 85%, #77d5ff3d 99%, transparent);
+      animation: sweep 13s linear infinite;
+    }
+    .radar-mark {
+      position: relative;
+      width: 39px;
+      height: 29px;
+      margin-top: 12px;
+      border: 2px solid #a1e2ff;
+      border-radius: 7px;
+      background: #153855;
+      box-shadow: 0 0 20px #47baff5a;
+    }
+    .radar-mark::before {
+      position: absolute;
+      bottom: 100%;
+      left: 8px;
+      width: 19px;
+      height: 16px;
+      content: "";
+      border: 2px solid #a1e2ff;
+      border-bottom: 0;
+      border-radius: 14px 14px 0 0;
+    }
+    .radar-mark::after {
+      position: absolute;
+      inset: 9px 15px 7px;
+      content: "";
+      border-radius: 5px;
+      background: #c9efff;
+      box-shadow: 0 0 12px #80cfff;
+    }
+    .radar-point {
+      position: absolute;
+      left: 74%;
+      top: 24%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #a4e1ff;
+      box-shadow: 0 0 14px 4px #67c6ff6a;
+    }
+    .radar-point:last-child { left: 32%; top: 72%; width: 4px; height: 4px; opacity: 0.62; }
+    @keyframes sweep { to { transform: rotate(360deg); } }
+
+    .board {
+      position: relative;
+      min-width: 0;
+      padding: clamp(19px, 3.2vw, 39px);
+      border: 1px solid #35546d;
+      border-radius: 25px;
+      background: linear-gradient(152deg, #162e44 0%, #10243a 42%, #0b1d30 96%);
+      box-shadow: inset 0 1px 0 #c6e8ff19, inset 0 18px 44px #7cbdf608, 0 25px 70px #0007;
+    }
+    .board::before {
+      position: absolute;
+      top: -1px;
+      left: 10%;
+      width: 80%;
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, #8ad5ffad, transparent);
+    }
+    .board-header, .progress-label, .actions, .footer, .source-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .board-header { margin-bottom: 27px; }
+    .quiz-label {
+      padding: 5px 13px;
+      border: 1px solid #80c9f49c;
+      border-radius: 7px;
+      color: #f1faff;
+      background: linear-gradient(180deg, #2a6289 0%, #1a4c73 53%, #143450 100%);
+      box-shadow: inset 0 1px 2px #c7efff38, 0 0 16px #5cade92b;
+      font-weight: 720;
+      font-size: 0.85rem;
+    }
+    .score { color: #d6ecfc; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .progress-label { margin-bottom: 8px; color: #c9ddec; font-size: 0.78rem; }
+    .progress-label span:first-child { font-variant-numeric: tabular-nums; }
+    .track {
+      position: relative;
+      height: 7px;
+      overflow: hidden;
+      border: 1px solid #31516c;
+      border-radius: 999px;
+      background: #091928;
+    }
+    .track-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #337cd9, #6cc3ff 70%, #b4e9ff);
+      box-shadow: 0 0 12px #6cc3ff;
+      transition: width 430ms cubic-bezier(.16, 1, .3, 1);
+    }
+
+    .question { margin-top: 23px; animation: appear 340ms ease-out both; }
+    .question-head {
+      padding: 19px 19px 20px;
+      border: 1px solid #3c5973;
+      border-radius: 14px;
+      background: linear-gradient(115deg, #0d2032, #172f46 82%, #213b53);
+      box-shadow: inset 0 1px 0 #b5dfff10;
+    }
+    .topic { margin: 0 0 8px; color: var(--cyan); font-size: 0.75rem; font-weight: 720; }
+    .question-title {
+      margin: 0;
+      font-size: clamp(1.09rem, 1.8vw, 1.3rem);
+      line-height: 1.44;
+      letter-spacing: -0.015em;
+      font-weight: 690;
+    }
+    .answers { display: grid; gap: 10px; margin-top: 15px; }
+    .answer {
+      display: grid;
+      grid-template-columns: 31px minmax(0, 1fr) 20px;
+      gap: 12px;
+      align-items: center;
+      width: 100%;
+      min-height: 53px;
+      padding: 9px 12px;
+      border: 1px solid #385974;
+      border-radius: 999px;
+      background: linear-gradient(100deg, #244661 0%, #172f48 52%, #152d44);
+      box-shadow: inset 0 1px 0 #d9efff11;
+      color: #f0f7ff;
+      text-align: left;
+      line-height: 1.42;
+      font-size: 0.92rem;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    }
+    .answer:not([aria-disabled="true"]):hover {
+      transform: translateX(3px);
+      border-color: #86cfff;
+      background: linear-gradient(100deg, #325a7a, #204563 78%);
+      box-shadow: 0 0 15px #65bfff31;
+    }
+    .letter {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #9bddffaf;
+      border-radius: 50%;
+      background: radial-gradient(circle at 36% 24%, #a6e2fc, #61b4ec 57%, #4089c4 100%);
+      color: #0a233c;
+      font-weight: 820;
+      font-size: 0.85rem;
+      box-shadow: 0 0 9px #67c5ff30;
+    }
+    .answer-mark { font-weight: 800; text-align: center; }
+    .answer[aria-disabled="true"] { cursor: default; }
+    .answer.correct {
+      border-color: #68cdaa;
+      background: linear-gradient(95deg, #1d5b50, #143444 77%);
+      color: #e0fff3;
+      box-shadow: 0 0 16px #48dbae25;
+    }
+    .answer.correct .letter { border-color: #a5f5d6; background: #8cebc8; color: #082d24; }
+    .answer.correct .answer-mark { color: var(--green); }
+    .answer.wrong { border-color: #cb8595; background: linear-gradient(95deg, #593443, #252b44); }
+    .answer.wrong .letter { border-color: #ffb8c5; background: #ffb3bd; color: #3d1724; }
+    .answer.wrong .answer-mark { color: var(--pink); }
+    .answer.unpicked { border-color: #2c455d; background: #14283b; color: #b7c8d6; }
+    .answer.unpicked .letter { border-color: #587d96; background: #364f63; color: #d7ecfb; box-shadow: none; }
+
+    .feedback {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border: 1px solid #41627c;
+      border-left: 3px solid var(--feedback-color, var(--cyan));
+      border-radius: 12px;
+      background: #0b1d2e;
+      animation: appear 310ms ease-out both;
+    }
+    .feedback[data-result="correct"] { --feedback-color: var(--green); }
+    .feedback[data-result="wrong"] { --feedback-color: var(--pink); }
+    .feedback h3 { margin: 0 0 6px; color: var(--feedback-color); font-size: 1rem; }
+    .feedback p, .review-body p { margin: 0; color: #dce8f3; font-size: 0.9rem; line-height: 1.55; }
+    .source {
+      display: grid;
+      gap: 5px;
+      margin-top: 13px;
+      padding-top: 11px;
+      border-top: 1px solid #2e4a61;
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+    .source-heading { justify-content: flex-start; align-items: baseline; flex-wrap: wrap; gap: 4px 11px; }
+    .source-heading strong { color: #e3f0fa; }
+    .source-heading a { font-weight: 650; }
+    .source .provision { border: 0; }
+    .source .provision summary { color: #daedff; padding: 6px 0; font-size: 0.88rem; font-weight: 650; }
+    .source .provision summary::marker { color: var(--cyan); }
+    .source blockquote {
+      white-space: pre-line;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      margin: 3px 0;
+      padding-left: 9px;
+      border-left: 2px solid #47708f;
+      color: #c2d7e8;
+    }
+    .steps { display: flex; flex-wrap: wrap; gap: 5px; }
+    .step {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #7c9cb3;
+      background: #102539;
+    }
+    .step.current { background: #9adeff; border-color: #9adeff; box-shadow: 0 0 10px #87d4ff75; }
+    .step.passed { background: #68d6ad; border-color: #68d6ad; }
+    .step.missed { background: #e9a1ae; border-color: #e9a1ae; }
+    .actions { min-height: 46px; margin-top: 17px; }
+    .instructions { margin: 0; color: var(--muted); font-size: 0.82rem; }
+    .primary {
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid #a7e2ff;
+      border-radius: 11px;
+      background: linear-gradient(#b1e6ff, #74c8f4);
+      color: #08243b;
+      font-weight: 760;
+      font-size: 0.88rem;
+      box-shadow: 0 0 18px #65c3fb2e;
+    }
+    .primary:hover { background: #ceefff; }
+    .primary span { margin-left: 5px; }
+    .footer {
+      grid-column: 1 / -1;
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #28465c;
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+    .footer a { color: #c2d9ec; }
+    .results { margin-top: 25px; animation: appear 340ms ease-out both; }
+    .results h2 { margin: 3px 0 6px; line-height: 1.2; font-size: clamp(1.46rem, 3vw, 2.2rem); }
+    .result-score { color: var(--cyan); }
+    .results > p { margin: 0 0 15px; color: #c9deed; font-size: 0.94rem; line-height: 1.5; }
+    .multi-hint { color: var(--cyan); margin: 10px 0 0; font-size: 0.9rem; }
+    .answer[aria-pressed="true"]:not([aria-disabled]) { border-color: var(--cyan); background: #245479; }
+    .check:disabled { opacity: 0.55; cursor: default; }
+    .reasons p, .review-body .key { margin: 10px 0; }
+    .reasons p.note { padding: 10px; background: #223b52; border-radius: 8px; color: #d3ecff; }
+    .reasons strong, .review-body .key { color: var(--green); }
+    .reasons .incorrect { color: var(--pink); }
+    .reasons .other-reasons { border: none; }
+    .reasons .other-reasons summary { color: var(--cyan); font-size: 0.875rem; padding: 5px 0; }
+    .review { margin-top: 23px; }
+    .review h3 { font-size: 1rem; margin: 0 0 10px; }
+    .review details { border-bottom: 1px solid #35536b; }
+    .review summary { padding: 11px 1px; color: #e4f2fc; font-size: 0.88rem; }
+    .review summary::marker { color: var(--cyan); }
+    .review-body { padding: 1px 10px 13px; }
+    .review-body .selected-answer { color: var(--muted); margin-block: 4px 8px; }
+    .review-status { margin-right: 7px; font-size: 0.78rem; font-weight: 720; }
+    .review-status.passed { color: var(--green); }
+    .review-status.missed { color: var(--pink); }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 860px) {
+      .layout { width: min(100% - 42px, 680px); grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 33px; }
+      .intro { padding-top: 0; margin-bottom: 25px; position: relative; }
+      h1 { font-size: clamp(2.65rem, 8vw, 4.35rem); }
+      .radar { position: absolute; width: min(39%, 195px); right: 0; bottom: 5px; margin: 0; opacity: 0.72; }
+      .radar-mark { scale: 0.76; }
+      .lede { max-width: min(35ch, 60%); }
+      .board-header { margin-bottom: 21px; }
+    }
+    @media (max-width: 510px) {
+      .layout { width: calc(100% - 28px); padding-top: 24px; }
+      .intro { padding-inline: 5px; margin-bottom: 20px; }
+      .eyebrow { font-size: 0.67rem; }
+      h1 { margin-block: 12px; }
+      .radar { display: none; }
+      .lede { max-width: 35ch; font-size: 0.95rem; }
+      .board { border-radius: 18px; padding: 16px 13px 13px; }
+      .question { margin-top: 16px; }
+      .question-head { padding: 14px 12px; border-radius: 12px; }
+      .answer { font-size: 0.88rem; gap: 9px; border-radius: 15px; grid-template-columns: 27px minmax(0, 1fr) 15px; padding-inline: 9px; }
+      .letter { width: 26px; height: 26px; }
+      .feedback { padding: 12px; }
+      .footer { margin-top: 19px; align-items: start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <p class="eyebrow">ES Mākslīgā intelekta akts</p>
+      <h1>Izmantojam,<span>bet droši!</span></h1>
+      <p class="lede">Kādu MI izmantošanu aizliedz ES un kādi pienākumi paredzēti augsta riska sistēmām?</p>
+      <div class="radar" aria-hidden="true">
+        <div class="radar-ring"></div>
+        <div class="radar-sweep"></div>
+        <div class="radar-mark"></div>
+        <span class="radar-point"></span>
+        <span class="radar-point"></span>
+      </div>
+    </header>
+
+    <section class="board" aria-label="MI drošības viktorīna">
+      <div class="board-header">
+        <span class="quiz-label">Viktorīna</span>
+        <span class="score" id="score">Pareizi: 0</span>
+      </div>
+      <div class="progress-label">
+        <span id="counter"></span>
+        <span id="progress-text"></span>
+      </div>
+      <div class="track" id="progress" role="progressbar" aria-label="Atbildētie jautājumi" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="track-fill" id="progress-fill"></div>
+      </div>
+      <div id="view"></div>
+      <noscript><p>Viktorīnai nepieciešams JavaScript. Iespējo to pārlūka iestatījumos.</p></noscript>
+    </section>
+
+    <footer class="footer">
+      <span>MI akta redakcija 2026. gada 27. jūlijā. Piemērošanas termiņi pārbaudīti 2026. gada 16. decembrī.</span>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const law = {
+      title: "Mākslīgā intelekta akts · Regula (ES) 2024/1689",
+      url: "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/lav",
+    };
+
+    const questions = [
+      {
+        "prompt": "Kādas mākslīgā intelekta (MI) prakses ir stingri aizliegtas saskaņā ar ES Mākslīgā intelekta aktu, ja tās izraisa būtisku kaitējumu fiziskai personai?",
+        "options": [
+          "Sistēmas, kas analizē lietotāju iepirkšanās paradumus e-komercijas vietnēs un piedāvā pielāgotas atlaides.",
+          "Sistēmas, kas veic klientu atbalsta čatbota funkcijas publiskajā sektorā.",
+          "Sistēmas, kas izmanto zemapziņas vai apzināti manipulatīvus paņēmienus, lai būtiski kropļotu personas uzvedību.",
+          "Sistēmas, kas veic darbinieku darba laika uzskaiti, izmantojot sejas atpazīšanas tehnoloģijas pie ieejas durvīm."
+        ],
+        "correct": [
+          2
+        ],
+        "note": "Šie paņēmieni ievērojami pasliktina spēju pieņemt informētu lēmumu un noved pie citādas izvēles, kas rada vai pamatoti ticami radīs būtisku kaitējumu.",
+        "reasons": [
+          "Standardizēta personalizētā mārketinga un ieteikumu dzinēju izmantošana nav klasificēta kā aizliegta manipulatīva prakse regulas izpratnē.",
+          "Interaktīvi čatboti ir atļauti, ja tiek ievēroti noteiktie caurskatāmības pienākumi un lietotājs tiek informēts par mijiedarbību ar MI.",
+          "Regulas (ES) 2024/1689 5. panta 1. punkta a) apakšpunkts aizliedz tādas MI sistēmas, kas izmanto zemapziņas vai manipulatīvas metodes pret personas apziņu, izraisot būtisku kaitējumu.",
+          "Šāda biometriskā autentifikācija pieejas kontrolei nav vispārēji aizliegta praksē, ja tā tiek veikta ar atbilstošu juridisko pamatu."
+        ],
+        "topic": "Manipulācija",
+        "article": "5. panta 1. punkta a) apakšpunkts",
+        "provision": "1. Ir aizliegta šāda MI prakse:\na) tādas MI sistēmas laišana tirgū, nodošana ekspluatācijā vai lietošana, kas izmanto cilvēka neapzinātus subliminālus paņēmienus vai tīši manipulatīvus vai maldinošus paņēmienus, kuru mērķis ir būtiski iespaidot personas vai personu grupas uzvedību vai kuriem ir tādas sekas, kas ievērojami pasliktina viņu spēju pieņemt informētu lēmumu, tādējādi liekot tām pieņemt lēmumu, ko tās citādi nebūtu pieņēmušas, tādā veidā, kas šai personai, citai personai vai personu grupai rada vai pamatoti ticami radīs būtisku kaitējumu;"
+      },
+      {
+        "prompt": "Kāds vispārīgs noteikums pastāv attiecībā uz MI sistēmu izmantošanu emociju atpazīšanai darba vietās un izglītības iestādēs?",
+        "options": [
+          "Tās ir aizliegtas, izņemot gadījumus, kad MI sistēmu paredzēts izmantot medicīnisku vai drošības iemeslu dēļ.",
+          "Tās tiek uzskatītas par zema riska sistēmām un tām nav nepieciešami nekādi ierobežojumi.",
+          "Tās ir atļautas, ja tiek izmantotas tikai darbinieku produktivitātes mērīšanai.",
+          "Tās ir brīvi atļautas, ja vien darbinieki vai izglītojamie ir devuši rakstisku piekrišanu."
+        ],
+        "correct": [
+          0
+        ],
+        "note": "",
+        "reasons": [
+          "Regulas (ES) 2024/1689 5. panta 1. punkta f) apakšpunkts aizliedz emociju atpazīšanas MI sistēmas darba vietās un izglītības iestādēs, pieļaujot izņēmumu tikai medicīnas vai drošības nolūkos.",
+          "Emociju atpazīšanai izmantotās biometriskās sistēmas darba un izglītības vidē tiek uzskatītas par īpaši iebilstamām un intruzīvām.",
+          "Produktivitātes novērtēšana darba vietā ar emociju atpazīšanas palīdzību ietilpst stingri aizliegtajā lokā.",
+          "Piekrišana nenovērš aizliegumu šajās jomās tādēļ, ka pastāv spēku disbalanss darba un izglītības vidē."
+        ],
+        "topic": "Emociju atpazīšana",
+        "article": "5. panta 1. punkta f) apakšpunkts",
+        "provision": "1. Ir aizliegta šāda MI prakse:\nf) MI sistēmu laišana tirgū, nodošana ekspluatācijā šim konkrētajam mērķim vai lietošana fiziskas personas emociju izsecināšanai darbavietā vai izglītības iestādēs, izņemot tad, ja MI sistēmas izmantošanu paredzēts ieviest vai laist tirgū medicīnisku vai drošības iemeslu dēļ;"
+      },
+      {
+        "prompt": "Vai saskaņā ar ES MI aktu ir atļauts laist tirgū MI sistēmas, kas veido sejas atpazīšanas datubāzes, mērķtiecīgi nesortējot sejas attēlus no interneta vai videonovērošanas kamerām (scraping)?",
+        "options": [
+          "Jā, ar noteikumu, ka attēli tiek saglabāti ne ilgāk par 30 dienām.",
+          "Jā, ja vien dati tiek iegūti tikai no publiski pieejamiem sociālajiem tīkliem.",
+          "Nē, šāda neapstrādāta un mērķtiecīgi nesortēta sejas attēlu ieguve datubāzu izveidei ir aizliegta.",
+          "Jā, bet tikai tad, ja sistēmu izmanto privāti uzņēmumi apsardzes vajadzībām."
+        ],
+        "correct": [
+          2
+        ],
+        "note": "Regulā vārdi “nemērķorientēti rasmojot” apzīmē sejas attēlu masveida ievākšanu bez konkrēta atlases mērķa.",
+        "reasons": [
+          "Glabāšanas termiņa saīsināšana nepadara šādu masveida novērošanas praksi par likumīgu.",
+          "Datu publiskā pieejamība neatceļ sejas attēlu neizlases veida scraping aizliegumu sejas atpazīšanas datubāzēm.",
+          "Regulas (ES) 2024/1689 5. panta 1. punkta e) apakšpunkts aizliedz MI sistēmas, kas veido vai paplašina sejas atpazīšanas datubāzes, izmantojot sejas attēlu mērķtiecīgi nesortētu ieguvi no interneta vai CCTV.",
+          "Aizliegums attiecas gan uz publiskajām, gan privātajām struktūrām bez šāda veida izņēmumiem."
+        ],
+        "topic": "Sejas atpazīšanas datubāzes",
+        "article": "5. panta 1. punkta e) apakšpunkts",
+        "provision": "1. Ir aizliegta šāda MI prakse:\ne) tādu MI sistēmu laišana tirgū, nodošana ekspluatācijā šim konkrētajam mērķim vai lietošana, kuras izveido vai paplašina sejas atpazīšanas datubāzes, nemērķorientēti rasmojot sejas attēlus no interneta vai videonovērošanas sistēmu video;"
+      },
+      {
+        "prompt": "Kuri no minētajiem nosacījumiem raksturo aizliegto sociālo vērtēšanu (social scoring), ko veic ar MI sistēmām?",
+        "options": [
+          "Nelabvēlīga apstrāde sociālā kontekstā, kas nav saistīts ar kontekstu, kurā dati sākotnēji tika savākti.",
+          "Standardizēts kredītspējas novērtējums, ko banka veic konkrēta aizdevuma pieteikuma izvērtēšanai saskaņā ar nozares likumiem.",
+          "Darbinieka tehnisko prasmju pārbaude profesionālās kvalifikācijas eksāmenā.",
+          "Fizisko personu novērtēšana vai klasificēšana noteiktā laikposmā, balstoties uz viņu sociālo uzvedību vai prognozētajām personības iezīmēm."
+        ],
+        "correct": [
+          0,
+          3
+        ],
+        "note": "Aizliegumam nepieciešama gan vērtēšana, gan vismaz viena no regulā norādītajām nelabvēlīgajām sekām.",
+        "reasons": [
+          "Regulas (ES) 2024/1689 5. panta 1. punkta c) apakšpunkta i) punkts aizliedz piemērot negatīvas sekas vidē, kas atšķiras no datu rašanās avota.",
+          "Līgumiski vai nozares regulējumā paredzēta leģitīma fiziskas personas atbilstības pārbaude konkrētam pakalpojumam nav aizliegtais social scoring.",
+          "Tieša zināšanu un prasmju pārbaude noteiktam darba uzdevumam nav saistīta ar sociālās uzvedības vērtēšanu vispārējā sabiedrībā.",
+          "Regulas (ES) 2024/1689 5. panta 1. punkta c) apakšpunkts aizliedz fizisku personu novērtēšanu vai klasifikāciju pēc to sociālās uzvedības ilgākā laika posmā."
+        ],
+        "topic": "Sociālā vērtēšana",
+        "article": "5. panta 1. punkta c) apakšpunkts",
+        "provision": "1. Ir aizliegta šāda MI prakse:\nc) MI sistēmu laišana tirgū, nodošana ekspluatācijā vai lietošana nolūkā izvērtēt vai klasificēt fiziskas personas vai personu grupas noteiktā laikposmā, pamatojoties uz viņu sociālo uzvedību vai zināmām, izsecinātām vai prognozētām personas vai personības īpašībām, ja sociālais novērtējums ved pie viena vai abiem šādiem iznākumiem:\ni) kaitējoša vai nelabvēlīga attieksme pret dažām fiziskām personām vai personu grupām sociālos kontekstos, kas nav saistīti ar kontekstiem, kuros dati tika sākotnēji ģenerēti vai savākti;\nii) kaitējoša vai nelabvēlīga attieksme pret dažām fiziskām personām vai personu grupām, kas nav pamatota vai nav samērīga ar viņu sociālo uzvedību vai tās smagumu;"
+      },
+      {
+        "prompt": "Kāds pienākums saskaņā ar ES Mākslīgā intelekta aktu ir noteikts MI sistēmu piegādātājiem un lietotājiem (deployers) attiecībā uz savu darbinieku kompetenci?",
+        "options": [
+          "Nodrošināt, ka visi darbinieki iegūst doktora grādu datorzinātnēs vai mākslīgajā intelektā.",
+          "Piesaistīt ārējos auditus katra darbinieka ikdienas MI rīku izmantošanas kontrolei ik pēc trim mēnešiem.",
+          "Veikt pasākumus, lai jēgpilnā mērā nodrošinātu pietiekamu savu darbinieku MI pratības (AI literacy) līmeni.",
+          "Pilnībā aizliegt darbiniekiem izmantot jebkādas MI programmatūras darba procesā."
+        ],
+        "correct": [
+          2
+        ],
+        "note": "Aktuālais 4. pants paredz pienākumu atbalstīt MI pratības attīstīšanu. Konkrēts individuāls pratības līmenis nav jāgarantē.",
+        "reasons": [
+          "Prasība pēc MI pratības ir samērīga un pielāgota darbinieku lomu specifikai, neprasot specifiskus akadēmiskos grādus.",
+          "Regula nosaka organizācijas iekšējos apmācības pasākumus, nevis pastāvīgu ārējo auditu katram darbiniekam.",
+          "Regulas (ES) 2024/1689 4. pants nosaka, ka piegādātājiem un lietotājiem jāveic pasākumi pietiekamas MI pratības nodrošināšanai saviem darbiniekiem un citām to vārdā rīkojošām personām.",
+          "Regulas mērķis ir veicināt uzticama MI drošu pieņemšanu un izmantošanu, nevis piemērot vispārēju aizliegumu."
+        ],
+        "topic": "MI pratība",
+        "article": "4. panta 1. punkts",
+        "provision": "1. MI sistēmu nodrošinātāji un uzturētāji veic pasākumus, ar kuriem atbalsta MI pratības attīstīšanu saviem darbiniekiem un citām personām, kas to vārdā iesaistītas MI sistēmu ekspluatācijā un izmantošanā, ņemot vērā viņu tehniskās zināšanas, pieredzi, izglītību un apmācību, kā arī MI sistēmu izmantošanai paredzēto kontekstu un personas vai personu grupas, attiecībā uz kurām MI sistēmas paredzēts izmantot. Šis pienākums neparedz prasību nodrošinātājiem vai uzturētājiem garantēt konkrētu MI pratības līmeni kādai personai."
+      },
+      {
+        "prompt": "Kāds nosacījums ir obligāts, lai tiesībsargājošās iestādes sabiedrībai pieejamās telpās drīkstētu izmantot 'reāllaika' attālinātās biometriskās identifikācijas MI sistēmas atļautajiem mērķiem?",
+        "options": [
+          "Pietiek ar tiesībsargājošās iestādes operatīvā darbinieka mutvārdu rīkojumu dežūras laikā.",
+          "Ir nepieciešama iepriekšēja tiesu iestādes vai neatkarīgas administratīvās iestādes saistoša atļauja, izņemot pienācīgi pamatotus steidzamības gadījumus.",
+          "Šādu sistēmu izmantošanai nekad nav nepieciešama nekāda atļauja, ja to veic policija.",
+          "Atļauju var izsniegt tikai Eiropas Komisija pēc visu dalībvalstu piekrišanas saņemšanas."
+        ],
+        "correct": [
+          1
+        ],
+        "note": "",
+        "reasons": [
+          "Zema līmeņa iekšējā apgaita nav pietiekama; ir nepieciešams neatkarīgs un saistošs uzraudzības akts.",
+          "Regulas (ES) 2024/1689 5. panta 3. punkts un (35) apsvērums paredz, ka 'reāllaika' attālinātajai biometriskajai identifikācijai nepieciešama tiesu vai neatkarīgas iestādes atļauja.",
+          "Tiesībsargājošo iestāžu pilnvaras šajā jomā ir stingri ierobežotas ar iepriekšējas saskaņošanas mehānismiem.",
+          "Kompetence izsniegt atļaujas gulstas uz attiecīgās dalībvalsts valsts tiesu vai neatkarīgajām iestādēm."
+        ],
+        "topic": "Biometriskā tālidentifikācija",
+        "article": "5. panta 3. punkts",
+        "provision": "3. Šā panta 1. punkta pirmās daļas h) apakšpunkta un 2. punkta nolūkos katrai reāllaika biometriskās tālidentifikācijas sistēmas lietošanai tiesībaizsardzības nolūkos publiski piekļūstamās vietās ir nepieciešama iepriekšēja atļauja, ko izsniegusi tiesu iestāde vai neatkarīga administratīva iestāde, kuras lēmums ir saistošs, tajā dalībvalstī, kurā šo sistēmu paredzēts lietot, un kas izsniegta pēc pamatota pieprasījuma un saskaņā ar sīki izstrādātiem valsts tiesību aktu noteikumiem, kas minēti 5. punktā. Tomēr pienācīgi pamatotā steidzamā gadījumā šādas sistēmas lietošanu var sākt bez atļaujas ar noteikumu, ka šādu atļauju pieprasa bez liekas kavēšanās ne vēlāk kā 24 stundu laikā. Ja šāda atļauja netiek piešķirta, lietošanu nekavējoties pārtrauc un visus datus, kā arī tādas lietošanas rezultātus un iznākumus nekavējoties atmet un dzēš.\n\nKompetentā tiesu iestāde vai neatkarīga administratīvā iestāde, kuras lēmums ir saistošs, piešķir atļauju tikai tad, ja, pamatojoties uz tai iesniegtiem objektīviem pierādījumiem vai skaidrām norādēm, tā atzīst, ka attiecīgās reāllaika biometriskās tālidentifikācijas sistēmas lietošana ir nepieciešama un samērīga, lai sasniegtu vienu no 1. punkta pirmās daļas h) apakšpunktā noteiktajiem mērķiem, kas norādīts pieprasījumā, un jo īpaši tā notiek tikai tiktāl, cik tas absolūti nepieciešams laikposma, kā arī ģeogrāfiskā un personiskā tvēruma ziņā. Lemjot par pieprasījumu, minētā iestāde ņem vērā 2. punktā minētos elementus. Nevienu lēmumu, kas personai rada nelabvēlīgas tiesiskas sekas, nevar pieņemt, balstoties vienīgi uz reāllaika biometriskās tālidentifikācijas sistēmu sniegto iznākumu."
+      },
+      {
+        "prompt": "Ja steidzamības dēļ 'reāllaika' attālinātā biometriskā identifikācija tika sākta bez iepriekšējas atļaujas, cik ilgā laikā tiesībsargājošajai iestādei ir jāpieprasa šī atļauja?",
+        "options": [
+          "Termiņš nav noteikts, ja izmeklēšana ir slepena.",
+          "Vēlākais 24 stundu laikā.",
+          "Viena mēneša laikā no izmeklēšanas pabeigšanas.",
+          "Vēlākais 72 stundu laikā."
+        ],
+        "correct": [
+          1
+        ],
+        "note": "Šis termiņš attiecas uz atļaujas pieprasīšanu. Atteikuma gadījumā lietošana nekavējoties jāpārtrauc un dati, rezultāti un iznākumi nekavējoties jādzēš.",
+        "reasons": [
+          "Slepenība neatbrīvo iestādi no pienākuma 24 stundu laikā pieteikt procesuālo saskaņojumu.",
+          "Saskaņā ar Regulas (ES) 2024/1689 (35) apsvērumu steidzamos gadījumos atļauja jāpieprasa bez nepamatotas kavēšanās un vēlākais 24 stundu laikā.",
+          "Pēcpārbaudes saskaņošana nedrīkst tikt atlikta līdz procesa beigām, lai novērstu ilgstošu neatskaaitāmu izmantošanu.",
+          "72 stundas ir pārāk ilgs termiņš šādam stingra režīma ieinteresēto pamattiesību aizskārumam."
+        ],
+        "topic": "Steidzamības izņēmums",
+        "article": "5. panta 3. punkts",
+        "provision": "3. Šā panta 1. punkta pirmās daļas h) apakšpunkta un 2. punkta nolūkos katrai reāllaika biometriskās tālidentifikācijas sistēmas lietošanai tiesībaizsardzības nolūkos publiski piekļūstamās vietās ir nepieciešama iepriekšēja atļauja, ko izsniegusi tiesu iestāde vai neatkarīga administratīva iestāde, kuras lēmums ir saistošs, tajā dalībvalstī, kurā šo sistēmu paredzēts lietot, un kas izsniegta pēc pamatota pieprasījuma un saskaņā ar sīki izstrādātiem valsts tiesību aktu noteikumiem, kas minēti 5. punktā. Tomēr pienācīgi pamatotā steidzamā gadījumā šādas sistēmas lietošanu var sākt bez atļaujas ar noteikumu, ka šādu atļauju pieprasa bez liekas kavēšanās ne vēlāk kā 24 stundu laikā. Ja šāda atļauja netiek piešķirta, lietošanu nekavējoties pārtrauc un visus datus, kā arī tādas lietošanas rezultātus un iznākumus nekavējoties atmet un dzēš.\n\nKompetentā tiesu iestāde vai neatkarīga administratīvā iestāde, kuras lēmums ir saistošs, piešķir atļauju tikai tad, ja, pamatojoties uz tai iesniegtiem objektīviem pierādījumiem vai skaidrām norādēm, tā atzīst, ka attiecīgās reāllaika biometriskās tālidentifikācijas sistēmas lietošana ir nepieciešama un samērīga, lai sasniegtu vienu no 1. punkta pirmās daļas h) apakšpunktā noteiktajiem mērķiem, kas norādīts pieprasījumā, un jo īpaši tā notiek tikai tiktāl, cik tas absolūti nepieciešams laikposma, kā arī ģeogrāfiskā un personiskā tvēruma ziņā. Lemjot par pieprasījumu, minētā iestāde ņem vērā 2. punktā minētos elementus. Nevienu lēmumu, kas personai rada nelabvēlīgas tiesiskas sekas, nevar pieņemt, balstoties vienīgi uz reāllaika biometriskās tālidentifikācijas sistēmu sniegto iznākumu."
+      },
+      {
+        "prompt": "Kas lietotājam (darba devējam) jādara pirms augsta riska MI sistēmas ieviešanas vai izmantošanas darba vietā?",
+        "options": [
+          "Jānosūta paziņojums Eiropas Datu aizsardzības kolēģijai un jāgaida atbilde 60 dienas.",
+          "Jāveic darbinieku balsojums, un sistēmu drīkst ieviest tikai ar 100% piekrišanu.",
+          "Jāinformē darbinieku pārstāvji un attiecīgie darbinieki par to, ka uz viņiem attieksies MI sistēmas izmantošana.",
+          "Nekas nav jādara, jo darba devējam ir pilnīgas tiesības izmantot jebkurus rīkus bez paziņošanas."
+        ],
+        "correct": [
+          2
+        ],
+        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "reasons": [
+          "Informēšanas pienākums darba vietā ir vērsts uz darbiniekiem un to pārstāvjiem uzņēmuma/iestādes līmenī.",
+          "Regula prasa informēšanu saskaņā ar tiesību aktiem un praksi, nevis vienbalsīgu darbinieku balsojuma apstiprinājumu.",
+          "Regulas (ES) 2024/1689 26. panta 7. punkts nosaka pienākumu darba devējiem informēt darbiniekus un to pārstāvjus pirms augsta riska MI sistēmas nodošanas ekspluatācijā darba vietā.",
+          "Pienākums informēt darbiniekus ir obligāta augsta riska MI sistēmu izmantošanas prasība."
+        ],
+        "topic": "Darbinieku informēšana",
+        "article": "26. panta 7. punkts",
+        "provision": "7. Pirms augsta riska MI sistēmas nodošanas ekspluatācijā vai lietošanas darbavietā uzturētāji, kas ir darba devēji, informē darba ņēmēju pārstāvjus un skartos darba ņēmējus par to, ka uz viņiem attieksies augsta riska MI sistēmas lietošana. Šo informāciju attiecīgā gadījumā sniedz saskaņā ar noteikumiem un procedūrām, kas paredzētas Savienības un valsts tiesību aktos un praksē attiecībā uz darba ņēmēju un viņu pārstāvju informēšanu."
+      },
+      {
+        "prompt": "Cik ilgs ir minimālais automātiski ģenerēto žurnālu (logs) uzglabāšanas periods, kas augsta riska MI sistēmu lietotājiem jānodrošina savas kontroles ietvaros, ja vien citos tiesību aktos nav noteikts citādi?",
+        "options": [
+          "Žurnāli jādzēš nekavējoties pēc darba sesijas beigām.",
+          "Vismaz 5 gadi.",
+          "Tieši 30 dienas.",
+          "Vismaz 6 mēneši."
+        ],
+        "correct": [
+          3
+        ],
+        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "reasons": [
+          "Tūlītēja dzēšana nepieļautu audita un izsekojamības prasību izpildi.",
+          "Piecu gadu termiņš nav standarta minimālā prasība lietotājiem saskaņā ar šo panta punktu, ja vien nav sektora īpašu noteikumu.",
+          "30 dienas ir pārāk īss laiks, lai nodrošinātu sistēmas izsekojamību un incidentu izmeklēšanu.",
+          "Regulas (ES) 2024/1689 26. panta 6. punkts paredz, ka lietotāji uzglabā automātiski ģenerētos žurnālus vismaz sešus mēnešus."
+        ],
+        "topic": "Žurnāldatņu glabāšana",
+        "article": "26. panta 6. punkts",
+        "provision": "6. Augsta riska MI sistēmu uzturētāji glabā minētās augsta riska MI sistēmas ģenerētās žurnāldatnes, ciktāl šādas žurnāldatnes ir viņu pārziņā, tādu laikposmu, kas atbilst augsta riska MI sistēmai paredzētajam nolūkam – vismaz sešus mēnešus, ja vien piemērojamajos Savienības vai valsts tiesību aktos, jo īpaši Savienības tiesību aktos par personas datu aizsardzību, nav noteikts citādi. Uzturētāji, kas ir finanšu iestādes, uz kurām attiecas Savienības finanšu pakalpojumu jomas tiesību aktos paredzētās prasības par to iekšējo pārvaldību, kārtību vai procesiem, žurnāldatnes uztur kā daļu no dokumentācijas, kuru glabā, ievērojot attiecīgos Savienības tiesību aktus finanšu pakalpojumu jomā."
+      },
+      {
+        "prompt": "Kuras no šīm spējām ir jānodrošina fiziskajām personām, kurām uzticēta augsta riska MI sistēmu cilvēka pārraudzība (human oversight)?",
+        "options": [
+          "Pienākums vienmēr automātiski apstiprināt katru MI sistēmas ģenerēto ieteikumu bez pārbaudes.",
+          "Spēja patstāvīgi pārrakstīt sistēmas pamatkodu bez iepriekšējas testēšanas.",
+          "Spēja jebkurā konkrētā situācijā nolemt neizmantot MI sistēmu vai citādi neņemt vērā vai mainīt tās iznākumu.",
+          "Spēja pareizi izprast MI sistēmas spējas un ierobežojumus, kā arī uzraudzīt tās darbību."
+        ],
+        "correct": [
+          2,
+          3
+        ],
+        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "reasons": [
+          "Automātiska paļaušanās (automation bias) ir tieši tas kļūdu risks, ko cilvēka pārraudzība cenšas novērst.",
+          "Cilvēka pārraudzība nozīmē lietošanas uzraudzību un kontroļu izmantošanu, nevis programmatūras koda spontānu pārrakstīšanu.",
+          "Regulas (ES) 2024/1689 14. panta 4. punkta d) apakšpunkts nosaka, ka cilvēkam jābūt pilnvarām un spējai noraidīt sistēmas ieteikumu.",
+          "Regulas (ES) 2024/1689 14. panta 4. punkta a) apakšpunkts prasa nodrošināt, lai pārraudzītāji izprastu sistēmas spējas un robežas."
+        ],
+        "topic": "Cilvēka virsvadība",
+        "article": "14. panta 4. punkts",
+        "provision": "4. Šā panta 1., 2. un 3. punkta īstenošanas nolūkā augsta riska MI sistēmu uzturētājam nodrošina tā, lai fiziskās personas, kurām ir uzticēta cilvēka virsvadība, atbilstoši un samērīgi varētu:\na) pareizi izprast augsta riska MI sistēmas attiecīgās spējas un ierobežojumus un spēt pienācīgi uzraudzīt tās darbību, tostarp, lai atklātu un novērstu anomālijas, disfunkcijas un neparedzētu veiktspēju;\nb) apzināties iespējamo tendenci automātiski uzticēties vai pārāk uzticēties augsta riska MI sistēmas radītajiem iznākumiem (automatizācijas izraisīta nosliece), jo īpaši attiecībā uz augsta riska MI sistēmām, kuras lieto, lai sniegtu informāciju vai ieteikumus lēmumiem, kas jāpieņem fiziskām personām;\nc) pareizi interpretēt augsta riska MI sistēmas radīto iznākumu, ņemot vērā, piemēram, pieejamos interpretācijas rīkus un metodes;\nd) katrā atsevišķā situācijā izlemt nelietot augsta riska MI sistēmu vai citādi neņemt vērā, aizstāt ar citu vai reversēt augsta riska MI sistēmas darbības iznākumu;\ne) iejaukties augsta riska MI sistēmas darbībā vai pārtraukt sistēmu, izmantojot pogu “stop” vai līdzīgu procedūru, kas ļauj sistēmai apstāties drošā stāvoklī."
+      }
+    ];
+
+    const view = document.querySelector("#view");
+    const counter = document.querySelector("#counter");
+    const score = document.querySelector("#score");
+    const progressText = document.querySelector("#progress-text");
+    const progress = document.querySelector("#progress");
+    const progressFill = document.querySelector("#progress-fill");
+    const letters = ["A", "B", "C", "D"];
+    let current = 0;
+    let choices = [];
+
+    function element(tag, className = "", text = "") {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    function matches(choice, question) {
+      return choice.length === question.correct.length && question.correct.every(index => choice.includes(index));
+    }
+
+    function explain(question, selected) {
+      const section = element("div", "reasons");
+      if (question.note) section.append(element("p", "note", question.note));
+      const extra = element("details", "other-reasons");
+      extra.append(element("summary", "", "Pārējo variantu skaidrojumi"));
+      question.reasons.forEach((reason, index) => {
+        const line = element("p");
+        line.append(element("strong", question.correct.includes(index) ? "" : "incorrect", letters[index] + ". "), reason);
+        if (question.correct.includes(index) || selected.includes(index)) section.append(line);
+        else extra.append(line);
+      });
+      if (extra.childElementCount > 1) section.append(extra);
+      return section;
+    }
+
+    function makeSource(question) {
+      const source = element("div", "source");
+      const heading = element("div", "source-heading");
+      const link = element("a", "", "Atvērt pilnu regulu EUR-Lex ↗");
+      link.href = law.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `Atvērt pilnu regulu EUR-Lex jaunā cilnē — ${law.title}`);
+      heading.append(element("strong", "", law.title), link);
+      const provision = element("details", "provision");
+      provision.open = true;
+      const quote = element("blockquote", "", question.provision);
+      quote.cite = law.url;
+      provision.append(element("summary", "", question.article), quote);
+      source.append(heading, provision);
+      return source;
+    }
+
+    function updateProgress() {
+      const correct = choices.filter((choice, index) => matches(choice, questions[index])).length;
+      score.textContent = `Pareizi: ${correct}`;
+      counter.textContent = current < questions.length ? `Jautājums ${current + 1} no ${questions.length}` : "Pabeigts";
+      progressText.textContent = `Atbildēti ${choices.length}/${questions.length}`;
+      progress.setAttribute("aria-valuemax", String(questions.length));
+      progress.setAttribute("aria-valuenow", String(choices.length));
+      progressFill.style.width = `${choices.length / questions.length * 100}%`;
+    }
+
+    function drawSteps(steps) {
+      const dots = questions.map((question, index) => {
+        const dot = element("span", "step");
+        if (index < choices.length) dot.classList.add(matches(choices[index], question) ? "passed" : "missed");
+        else if (index === current) dot.classList.add("current");
+        return dot;
+      });
+      steps.replaceChildren(...dots);
+    }
+
+    function focusContent(target, reveal = false) {
+      target.focus({ preventScroll: true });
+      const bounds = target.getBoundingClientRect();
+      if (reveal && (bounds.top < 12 || bounds.bottom > window.innerHeight - 14)) {
+        const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "nearest" });
+      }
+    }
+
+    function showQuestion(moveFocus = false) {
+      const question = questions[current];
+      const page = element("div", "question");
+      const questionHead = element("div", "question-head");
+      const heading = element("h2", "question-title", question.prompt);
+      heading.id = "question-title";
+      heading.tabIndex = -1;
+      questionHead.append(element("p", "topic", question.topic), heading);
+
+      const answers = element("div", "answers");
+      answers.setAttribute("role", "group");
+      answers.setAttribute("aria-labelledby", heading.id);
+      const feedback = element("div", "feedback");
+      feedback.hidden = true;
+      const actions = element("div", "actions");
+      const steps = element("div", "steps");
+      steps.setAttribute("aria-hidden", "true");
+      const multiple = question.correct.length > 1;
+      const selection = new Set();
+      const hint = element("p", "instructions", "Izvēlies vienu atbildi.");
+      const check = element("button", "primary check", "Pārbaudīt");
+      check.disabled = true;
+      if (multiple) {
+        questionHead.append(element("p", "multi-hint", "Atzīmē visas pareizās atbildes."));
+        hint.hidden = true;
+        check.addEventListener("click", () => selectAnswer([...selection]));
+      }
+      const next = element("button", "primary", current === questions.length - 1 ? "Skatīt rezultātu" : "Nākamais jautājums");
+      next.type = "button";
+      const arrow = element("span", "", "→");
+      arrow.setAttribute("aria-hidden", "true");
+      next.append(arrow);
+      next.hidden = true;
+
+      const answerButtons = question.options.map((option, index) => {
+        const button = element("button", "answer");
+        button.type = "button";
+        const mark = element("span", "answer-mark");
+        mark.setAttribute("aria-hidden", "true");
+        button.append(element("span", "letter", letters[index]), element("span", "", option), mark);
+        if (multiple) button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => {
+          if (choices.length > current) return;
+          if (!multiple) return selectAnswer([index]);
+          if (selection.has(index)) selection.delete(index);
+          else selection.add(index);
+          button.setAttribute("aria-pressed", String(selection.has(index)));
+          mark.textContent = selection.has(index) ? "✓" : "";
+          check.disabled = selection.size === 0;
+        });
+        return button;
+      });
+
+      function selectAnswer(selected) {
+        if (choices.length > current) return;
+        choices.push(selected);
+        const isCorrect = matches(selected, question);
+        check.remove();
+        answerButtons.forEach((button, index) => {
+          button.setAttribute("aria-disabled", "true");
+          button.tabIndex = -1;
+          if (question.correct.includes(index)) {
+            button.classList.add("correct");
+            button.lastElementChild.textContent = selected.includes(index) ? "✓" : "+";
+            button.setAttribute("aria-label", `${letters[index]}. ${question.options[index]} Pareizā atbilde. ${selected.includes(index) ? "Izvēlēta." : "Neatzīmēta."}`);
+          } else if (selected.includes(index)) {
+            button.classList.add("wrong");
+            button.lastElementChild.textContent = "×";
+            button.setAttribute("aria-label", `${letters[index]}. ${question.options[index]} Tava izvēle ir nepareiza.`);
+          } else {
+            button.classList.add("unpicked");
+          }
+        });
+
+        const key = question.correct.map(index => letters[index]).join(" un ");
+        const correction = multiple ? `Pareizās atbildes ir ${key}.` : `Pareizā atbilde ir ${key}.`;
+        const result = element("h3", "", isCorrect ? "Pareizi!" : correction);
+        result.tabIndex = -1;
+        feedback.dataset.result = isCorrect ? "correct" : "wrong";
+        feedback.append(result, explain(question, selected), makeSource(question));
+        feedback.hidden = false;
+        hint.hidden = true;
+        next.hidden = false;
+        drawSteps(steps);
+        updateProgress();
+        focusContent(result, true);
+      }
+
+      next.addEventListener("click", () => {
+        if (choices.length !== current + 1) return;
+        current += 1;
+        if (current < questions.length) showQuestion(true);
+        else showResults();
+      });
+
+      answers.append(...answerButtons);
+      drawSteps(steps);
+      actions.append(steps, hint, next);
+      if (multiple) actions.append(check);
+      page.append(questionHead, answers, feedback, actions);
+      view.replaceChildren(page);
+      updateProgress();
+      if (moveFocus) focusContent(heading, true);
+    }
+
+    function showResults() {
+      const page = element("div", "results");
+      const correct = questions.reduce((count, item, index) => count + Number(matches(choices[index], item)), 0);
+      const headline = element("h2");
+      headline.append("Tavs rezultāts ", element("span", "result-score", `${correct}/${questions.length}`));
+      headline.tabIndex = -1;
+      const restart = element("button", "primary", "Sākt no jauna");
+      restart.type = "button";
+      restart.addEventListener("click", () => {
+        choices = [];
+        current = 0;
+        showQuestion(true);
+      });
+
+      const review = element("section", "review");
+      review.append(element("h3", "", "Pārskati atbildes"));
+      questions.forEach((question, index) => {
+        const isCorrect = matches(choices[index], question);
+        const item = element("details");
+        const summary = element("summary");
+        const status = element("span", `review-status ${isCorrect ? "passed" : "missed"}`, isCorrect ? "Pareizi" : "Kļūda");
+        summary.append(status, `${index + 1}. ${question.topic}`);
+        const body = element("div", "review-body");
+        body.append(element("p", "", question.prompt));
+        if (!isCorrect) {
+          const picked = choices[index].map(choice => letters[choice]).join(", ");
+          body.append(element("p", "selected-answer", `Tava izvēle: ${picked}`));
+        }
+        for (const answer of question.correct) {
+          body.append(element("p", "key", `${letters[answer]}. ${question.options[answer]}`));
+        }
+        body.append(explain(question, choices[index]), makeSource(question));
+        item.append(summary, body);
+        review.append(item);
+      });
+      page.append(headline, element("p", "", "Atver jautājumus, lai vēlreiz izlasītu skaidrojumus un avotus."), restart, review);
+      view.replaceChildren(page);
+      updateProgress();
+      focusContent(headline, true);
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
