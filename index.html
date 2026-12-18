@@ -322,7 +322,7 @@
     .source-heading strong { color: #e3f0fa; }
     .source-heading a { font-weight: 650; }
     .source .provision { border: 0; }
-    .source .provision summary { color: #daedff; padding: 6px 0; font-size: 0.88rem; font-weight: 650; }
+    .source .provision summary { min-height: 44px; align-content: center; color: #daedff; padding: 6px 0; font-size: 0.88rem; font-weight: 650; }
     .source .provision summary::marker { color: var(--cyan); }
     .source blockquote {
       white-space: pre-line;
@@ -430,9 +430,9 @@
 <body>
   <main class="layout">
     <header class="intro">
-      <p class="eyebrow">ES Mākslīgā intelekta akts</p>
+      <p class="eyebrow">Eiropas Savienības (ES) Mākslīgā intelekta akts</p>
       <h1>Izmantojam,<span>bet droši!</span></h1>
-      <p class="lede">Kādu MI izmantošanu aizliedz ES un kādi pienākumi paredzēti augsta riska sistēmām?</p>
+      <p class="lede">Kādu mākslīgā intelekta (MI) izmantošanu aizliedz ES un kādi pienākumi paredzēti augsta riska sistēmām?</p>
       <div class="radar" aria-hidden="true">
         <div class="radar-ring"></div>
         <div class="radar-sweep"></div>
@@ -459,7 +459,7 @@
     </section>
 
     <footer class="footer">
-      <span>MI akta redakcija 2026. gada 27. jūlijā. Piemērošanas termiņi pārbaudīti 2026. gada 16. decembrī.</span>
+      <span>MI akta redakcija 2026. gada 27. jūlijā. Piemērošanas termiņi pārbaudīti 2026. gada 19. decembrī.</span>
     </footer>
   </main>
 
@@ -473,24 +473,24 @@
 
     const questions = [
       {
-        "prompt": "Kādas mākslīgā intelekta (MI) prakses ir stingri aizliegtas saskaņā ar ES Mākslīgā intelekta aktu, ja tās izraisa būtisku kaitējumu fiziskai personai?",
+        "prompt": "Kurā no šīm situācijām MI sistēmas izmantošana tīmekļa lietotnē ir aizliegta saskaņā ar MI akta 5. panta 1. punkta a) apakšpunktu?",
         "options": [
-          "Sistēmas, kas analizē lietotāju iepirkšanās paradumus e-komercijas vietnēs un piedāvā pielāgotas atlaides.",
-          "Sistēmas, kas veic klientu atbalsta čatbota funkcijas publiskajā sektorā.",
-          "Sistēmas, kas izmanto zemapziņas vai apzināti manipulatīvus paņēmienus, lai būtiski kropļotu personas uzvedību.",
-          "Sistēmas, kas veic darbinieku darba laika uzskaiti, izmantojot sejas atpazīšanas tehnoloģijas pie ieejas durvīm."
+          "E-veikals rāda ieteikumus pēc iepriekšējiem pirkumiem, norādot preču īstās cenas.",
+          "Čatbots iesaka lētāku abonementu un pirms izvēles parāda abu plānu nosacījumus.",
+          "Lietotne apzināti rāda nepatiesu informāciju par aizdevuma izmaksām, būtiski apgrūtina informētu izvēli un pamudina noslēgt līgumu, kas var radīt būtiskus zaudējumus.",
+          "Salīdzināšanas rīks pēc noklusējuma kārto pakalpojumus pēc cenas un ļauj mainīt secību."
         ],
         "correct": [
           2
         ],
-        "note": "Šie paņēmieni ievērojami pasliktina spēju pieņemt informētu lēmumu un noved pie citādas izvēles, kas rada vai pamatoti ticami radīs būtisku kaitējumu.",
+        "note": "",
         "reasons": [
-          "Standardizēta personalizētā mārketinga un ieteikumu dzinēju izmantošana nav klasificēta kā aizliegta manipulatīva prakse regulas izpratnē.",
-          "Interaktīvi čatboti ir atļauti, ja tiek ievēroti noteiktie caurskatāmības pienākumi un lietotājs tiek informēts par mijiedarbību ar MI.",
-          "Regulas (ES) 2024/1689 5. panta 1. punkta a) apakšpunkts aizliedz tādas MI sistēmas, kas izmanto zemapziņas vai manipulatīvas metodes pret personas apziņu, izraisot būtisku kaitējumu.",
-          "Šāda biometriskā autentifikācija pieejas kontrolei nav vispārēji aizliegta praksē, ja tā tiek veikta ar atbilstošu juridisko pamatu."
+          "Ar preču ieteikšanu vien nepietiek, lai iestātos šis aizliegums.",
+          "Aprakstītajā situācijā lietotājs var salīdzināt abu abonementu nosacījumus.",
+          "Maldināšana liek pieņemt lēmumu, ko cilvēks citādi nebūtu pieņēmis, un var radīt būtisku kaitējumu.",
+          "Kārtošana pēc cenas pati par sevi neatbilst šā aizlieguma nosacījumiem."
         ],
-        "topic": "Manipulācija",
+        "topic": "MI izmantošana tīmeklī",
         "article": "5. panta 1. punkta a) apakšpunkts",
         "provision": "1. Ir aizliegta šāda MI prakse:\na) tādas MI sistēmas laišana tirgū, nodošana ekspluatācijā vai lietošana, kas izmanto cilvēka neapzinātus subliminālus paņēmienus vai tīši manipulatīvus vai maldinošus paņēmienus, kuru mērķis ir būtiski iespaidot personas vai personu grupas uzvedību vai kuriem ir tādas sekas, kas ievērojami pasliktina viņu spēju pieņemt informētu lēmumu, tādējādi liekot tām pieņemt lēmumu, ko tās citādi nebūtu pieņēmušas, tādā veidā, kas šai personai, citai personai vai personu grupai rada vai pamatoti ticami radīs būtisku kaitējumu;"
       },
@@ -508,20 +508,20 @@
         "note": "",
         "reasons": [
           "Regulas (ES) 2024/1689 5. panta 1. punkta f) apakšpunkts aizliedz emociju atpazīšanas MI sistēmas darba vietās un izglītības iestādēs, pieļaujot izņēmumu tikai medicīnas vai drošības nolūkos.",
-          "Emociju atpazīšanai izmantotās biometriskās sistēmas darba un izglītības vidē tiek uzskatītas par īpaši iebilstamām un intruzīvām.",
+          "Regula paredz aizliegumu emociju izsecināšanai šajās vidēs ar šauriem izņēmumiem.",
           "Produktivitātes novērtēšana darba vietā ar emociju atpazīšanas palīdzību ietilpst stingri aizliegtajā lokā.",
-          "Piekrišana nenovērš aizliegumu šajās jomās tādēļ, ka pastāv spēku disbalanss darba un izglītības vidē."
+          "Piekrišana nav viens no šajā normā paredzētajiem izņēmumiem."
         ],
         "topic": "Emociju atpazīšana",
         "article": "5. panta 1. punkta f) apakšpunkts",
         "provision": "1. Ir aizliegta šāda MI prakse:\nf) MI sistēmu laišana tirgū, nodošana ekspluatācijā šim konkrētajam mērķim vai lietošana fiziskas personas emociju izsecināšanai darbavietā vai izglītības iestādēs, izņemot tad, ja MI sistēmas izmantošanu paredzēts ieviest vai laist tirgū medicīnisku vai drošības iemeslu dēļ;"
       },
       {
-        "prompt": "Vai saskaņā ar ES MI aktu ir atļauts laist tirgū MI sistēmas, kas veido sejas atpazīšanas datubāzes, mērķtiecīgi nesortējot sejas attēlus no interneta vai videonovērošanas kamerām (scraping)?",
+        "prompt": "Vai MI akts ļauj veidot vai papildināt sejas atpazīšanas datubāzi, masveidā ievācot sejas attēlus no interneta vai videonovērošanas ierakstiem bez konkrēta atlases mērķa?",
         "options": [
           "Jā, ar noteikumu, ka attēli tiek saglabāti ne ilgāk par 30 dienām.",
           "Jā, ja vien dati tiek iegūti tikai no publiski pieejamiem sociālajiem tīkliem.",
-          "Nē, šāda neapstrādāta un mērķtiecīgi nesortēta sejas attēlu ieguve datubāzu izveidei ir aizliegta.",
+          "Nē, šāda nemērķorientēta attēlu ievākšana sejas atpazīšanas datubāzei ir aizliegta.",
           "Jā, bet tikai tad, ja sistēmu izmanto privāti uzņēmumi apsardzes vajadzībām."
         ],
         "correct": [
@@ -531,7 +531,7 @@
         "reasons": [
           "Glabāšanas termiņa saīsināšana nepadara šādu masveida novērošanas praksi par likumīgu.",
           "Datu publiskā pieejamība neatceļ sejas attēlu neizlases veida scraping aizliegumu sejas atpazīšanas datubāzēm.",
-          "Regulas (ES) 2024/1689 5. panta 1. punkta e) apakšpunkts aizliedz MI sistēmas, kas veido vai paplašina sejas atpazīšanas datubāzes, izmantojot sejas attēlu mērķtiecīgi nesortētu ieguvi no interneta vai CCTV.",
+          "Aizliegums attiecas gan uz sejas atpazīšanas datubāzes izveidi, gan papildināšanu.",
           "Aizliegums attiecas gan uz publiskajām, gan privātajām struktūrām bez šāda veida izņēmumiem."
         ],
         "topic": "Sejas atpazīšanas datubāzes",
@@ -541,43 +541,44 @@
       {
         "prompt": "Kuri no minētajiem nosacījumiem raksturo aizliegto sociālo vērtēšanu (social scoring), ko veic ar MI sistēmām?",
         "options": [
-          "Nelabvēlīga apstrāde sociālā kontekstā, kas nav saistīts ar kontekstu, kurā dati sākotnēji tika savākti.",
+          "Sociālais vērtējums izraisa nelabvēlīgu attieksmi situācijā, kas nav saistīta ar sākotnējo datu vākšanas kontekstu.",
           "Standardizēts kredītspējas novērtējums, ko banka veic konkrēta aizdevuma pieteikuma izvērtēšanai saskaņā ar nozares likumiem.",
-          "Darbinieka tehnisko prasmju pārbaude profesionālās kvalifikācijas eksāmenā.",
+          "Sociālais vērtējums izraisa nelabvēlīgu attieksmi, kas ir nepamatota vai nesamērīga ar cilvēka sociālo uzvedību.",
           "Fizisko personu novērtēšana vai klasificēšana noteiktā laikposmā, balstoties uz viņu sociālo uzvedību vai prognozētajām personības iezīmēm."
         ],
         "correct": [
           0,
+          2,
           3
         ],
         "note": "Aizliegumam nepieciešama gan vērtēšana, gan vismaz viena no regulā norādītajām nelabvēlīgajām sekām.",
         "reasons": [
-          "Regulas (ES) 2024/1689 5. panta 1. punkta c) apakšpunkta i) punkts aizliedz piemērot negatīvas sekas vidē, kas atšķiras no datu rašanās avota.",
-          "Līgumiski vai nozares regulējumā paredzēta leģitīma fiziskas personas atbilstības pārbaude konkrētam pakalpojumam nav aizliegtais social scoring.",
-          "Tieša zināšanu un prasmju pārbaude noteiktam darba uzdevumam nav saistīta ar sociālās uzvedības vērtēšanu vispārējā sabiedrībā.",
-          "Regulas (ES) 2024/1689 5. panta 1. punkta c) apakšpunkts aizliedz fizisku personu novērtēšanu vai klasifikāciju pēc to sociālās uzvedības ilgākā laika posmā."
+          "Šī ir viena no divām regulā minētajām nelabvēlīgajām sekām.",
+          "Vērtējums, kas saistīts ar konkrēto aizdevuma pieteikumu, pats par sevi neatbilst aprakstītajam aizliegumam.",
+          "Arī nepamatota vai nesamērīga attieksme ir viena no aizliegumā minētajām sekām.",
+          "Laika gaitā veikts vērtējums pēc sociālās uzvedības vai personiskajām iezīmēm ir viens no kritērijiem."
         ],
         "topic": "Sociālā vērtēšana",
         "article": "5. panta 1. punkta c) apakšpunkts",
         "provision": "1. Ir aizliegta šāda MI prakse:\nc) MI sistēmu laišana tirgū, nodošana ekspluatācijā vai lietošana nolūkā izvērtēt vai klasificēt fiziskas personas vai personu grupas noteiktā laikposmā, pamatojoties uz viņu sociālo uzvedību vai zināmām, izsecinātām vai prognozētām personas vai personības īpašībām, ja sociālais novērtējums ved pie viena vai abiem šādiem iznākumiem:\ni) kaitējoša vai nelabvēlīga attieksme pret dažām fiziskām personām vai personu grupām sociālos kontekstos, kas nav saistīti ar kontekstiem, kuros dati tika sākotnēji ģenerēti vai savākti;\nii) kaitējoša vai nelabvēlīga attieksme pret dažām fiziskām personām vai personu grupām, kas nav pamatota vai nav samērīga ar viņu sociālo uzvedību vai tās smagumu;"
       },
       {
-        "prompt": "Kāds pienākums saskaņā ar ES Mākslīgā intelekta aktu ir noteikts MI sistēmu piegādātājiem un lietotājiem (deployers) attiecībā uz savu darbinieku kompetenci?",
+        "prompt": "Ko MI akta 4. pants prasa MI sistēmu nodrošinātājiem un uzturētājiem?",
         "options": [
-          "Nodrošināt, ka visi darbinieki iegūst doktora grādu datorzinātnēs vai mākslīgajā intelektā.",
-          "Piesaistīt ārējos auditus katra darbinieka ikdienas MI rīku izmantošanas kontrolei ik pēc trim mēnešiem.",
-          "Veikt pasākumus, lai jēgpilnā mērā nodrošinātu pietiekamu savu darbinieku MI pratības (AI literacy) līmeni.",
-          "Pilnībā aizliegt darbiniekiem izmantot jebkādas MI programmatūras darba procesā."
+          "Visiem darbiniekiem noteikt vienādu minimālo MI pratības līmeni.",
+          "Noteikt, ka tikai MI sistēmu izstrādātājiem regulāri jāatjauno MI zināšanas.",
+          "Atbalstīt MI pratības attīstīšanu darbiniekiem un citām personām, kas organizācijas vārdā strādā ar MI sistēmām.",
+          "Katru gadu pārbaudīt MI pratību ar regulā noteiktu standartizētu eksāmenu."
         ],
         "correct": [
           2
         ],
-        "note": "Aktuālais 4. pants paredz pienākumu atbalstīt MI pratības attīstīšanu. Konkrēts individuāls pratības līmenis nav jāgarantē.",
+        "note": "",
         "reasons": [
-          "Prasība pēc MI pratības ir samērīga un pielāgota darbinieku lomu specifikai, neprasot specifiskus akadēmiskos grādus.",
-          "Regula nosaka organizācijas iekšējos apmācības pasākumus, nevis pastāvīgu ārējo auditu katram darbiniekam.",
-          "Regulas (ES) 2024/1689 4. pants nosaka, ka piegādātājiem un lietotājiem jāveic pasākumi pietiekamas MI pratības nodrošināšanai saviem darbiniekiem un citām to vārdā rīkojošām personām.",
-          "Regulas mērķis ir veicināt uzticama MI drošu pieņemšanu un izmantošanu, nevis piemērot vispārēju aizliegumu."
+          "Pasākumos ņem vērā cilvēku zināšanas, pieredzi un sistēmas izmantošanas kontekstu.",
+          "Pienākums aptver arī tos, kas organizācijas vārdā ekspluatē vai izmanto MI sistēmas.",
+          "Organizācijai jāatbalsta MI pratības attīstīšana. Konkrēts individuālais pratības līmenis nav jāgarantē.",
+          "Regula neparedz obligātu ikgadēju standartizēto eksāmenu."
         ],
         "topic": "MI pratība",
         "article": "4. panta 1. punkts",
@@ -596,10 +597,10 @@
         ],
         "note": "",
         "reasons": [
-          "Zema līmeņa iekšējā apgaita nav pietiekama; ir nepieciešams neatkarīgs un saistošs uzraudzības akts.",
-          "Regulas (ES) 2024/1689 5. panta 3. punkts un (35) apsvērums paredz, ka 'reāllaika' attālinātajai biometriskajai identifikācijai nepieciešama tiesu vai neatkarīgas iestādes atļauja.",
-          "Tiesībsargājošo iestāžu pilnvaras šajā jomā ir stingri ierobežotas ar iepriekšējas saskaņošanas mehānismiem.",
-          "Kompetence izsniegt atļaujas gulstas uz attiecīgās dalībvalsts valsts tiesu vai neatkarīgajām iestādēm."
+          "Iestādes iekšējs rīkojums neaizstāj saistošu atļauju.",
+          "Parasti vajadzīga iepriekšēja atļauja. Pienācīgi pamatotā steidzamībā to pieprasa bez liekas kavēšanās, vēlākais 24 stundu laikā.",
+          "Arī policijai jāievēro atļaujas prasība.",
+          "Atļauju dod attiecīgās dalībvalsts tiesu iestāde vai neatkarīga administratīva iestāde."
         ],
         "topic": "Biometriskā tālidentifikācija",
         "article": "5. panta 3. punkts",
@@ -608,74 +609,74 @@
       {
         "prompt": "Ja steidzamības dēļ 'reāllaika' attālinātā biometriskā identifikācija tika sākta bez iepriekšējas atļaujas, cik ilgā laikā tiesībsargājošajai iestādei ir jāpieprasa šī atļauja?",
         "options": [
-          "Termiņš nav noteikts, ja izmeklēšana ir slepena.",
+          "Vēlākais 12 stundu laikā.",
           "Vēlākais 24 stundu laikā.",
-          "Viena mēneša laikā no izmeklēšanas pabeigšanas.",
+          "Vēlākais 48 stundu laikā.",
           "Vēlākais 72 stundu laikā."
         ],
         "correct": [
           1
         ],
-        "note": "Šis termiņš attiecas uz atļaujas pieprasīšanu. Atteikuma gadījumā lietošana nekavējoties jāpārtrauc un dati, rezultāti un iznākumi nekavējoties jādzēš.",
+        "note": "Ja atļauju nepiešķir, lietošana nekavējoties jāpārtrauc un iegūtie dati, rezultāti un iznākumi nekavējoties jādzēš.",
         "reasons": [
-          "Slepenība neatbrīvo iestādi no pienākuma 24 stundu laikā pieteikt procesuālo saskaņojumu.",
-          "Saskaņā ar Regulas (ES) 2024/1689 (35) apsvērumu steidzamos gadījumos atļauja jāpieprasa bez nepamatotas kavēšanās un vēlākais 24 stundu laikā.",
-          "Pēcpārbaudes saskaņošana nedrīkst tikt atlikta līdz procesa beigām, lai novērstu ilgstošu neatskaaitāmu izmantošanu.",
-          "72 stundas ir pārāk ilgs termiņš šādam stingra režīma ieinteresēto pamattiesību aizskārumam."
+          "Divpadsmit stundas nav regulā noteiktais maksimālais termiņš.",
+          "Atļauja jāpieprasa bez liekas kavēšanās un vēlākais 24 stundu laikā.",
+          "Četrdesmit astoņas stundas pārsniedz šajā situācijā noteikto termiņu.",
+          "Septiņdesmit divas stundas pārsniedz šajā situācijā noteikto termiņu."
         ],
         "topic": "Steidzamības izņēmums",
         "article": "5. panta 3. punkts",
         "provision": "3. Šā panta 1. punkta pirmās daļas h) apakšpunkta un 2. punkta nolūkos katrai reāllaika biometriskās tālidentifikācijas sistēmas lietošanai tiesībaizsardzības nolūkos publiski piekļūstamās vietās ir nepieciešama iepriekšēja atļauja, ko izsniegusi tiesu iestāde vai neatkarīga administratīva iestāde, kuras lēmums ir saistošs, tajā dalībvalstī, kurā šo sistēmu paredzēts lietot, un kas izsniegta pēc pamatota pieprasījuma un saskaņā ar sīki izstrādātiem valsts tiesību aktu noteikumiem, kas minēti 5. punktā. Tomēr pienācīgi pamatotā steidzamā gadījumā šādas sistēmas lietošanu var sākt bez atļaujas ar noteikumu, ka šādu atļauju pieprasa bez liekas kavēšanās ne vēlāk kā 24 stundu laikā. Ja šāda atļauja netiek piešķirta, lietošanu nekavējoties pārtrauc un visus datus, kā arī tādas lietošanas rezultātus un iznākumus nekavējoties atmet un dzēš.\n\nKompetentā tiesu iestāde vai neatkarīga administratīvā iestāde, kuras lēmums ir saistošs, piešķir atļauju tikai tad, ja, pamatojoties uz tai iesniegtiem objektīviem pierādījumiem vai skaidrām norādēm, tā atzīst, ka attiecīgās reāllaika biometriskās tālidentifikācijas sistēmas lietošana ir nepieciešama un samērīga, lai sasniegtu vienu no 1. punkta pirmās daļas h) apakšpunktā noteiktajiem mērķiem, kas norādīts pieprasījumā, un jo īpaši tā notiek tikai tiktāl, cik tas absolūti nepieciešams laikposma, kā arī ģeogrāfiskā un personiskā tvēruma ziņā. Lemjot par pieprasījumu, minētā iestāde ņem vērā 2. punktā minētos elementus. Nevienu lēmumu, kas personai rada nelabvēlīgas tiesiskas sekas, nevar pieņemt, balstoties vienīgi uz reāllaika biometriskās tālidentifikācijas sistēmu sniegto iznākumu."
       },
       {
-        "prompt": "Kas lietotājam (darba devējam) jādara pirms augsta riska MI sistēmas ieviešanas vai izmantošanas darba vietā?",
+        "prompt": "Kas darba devējam kā MI sistēmas uzturētājam jādara pirms augsta riska MI sistēmas ieviešanas vai lietošanas darbavietā?",
         "options": [
-          "Jānosūta paziņojums Eiropas Datu aizsardzības kolēģijai un jāgaida atbilde 60 dienas.",
-          "Jāveic darbinieku balsojums, un sistēmu drīkst ieviest tikai ar 100% piekrišanu.",
-          "Jāinformē darbinieku pārstāvji un attiecīgie darbinieki par to, ka uz viņiem attieksies MI sistēmas izmantošana.",
-          "Nekas nav jādara, jo darba devējam ir pilnīgas tiesības izmantot jebkurus rīkus bez paziņošanas."
+          "Jāinformē tikai tiešie vadītāji, kuri pieņems lēmumus, izmantojot sistēmu.",
+          "Pietiek ar paziņojumu iestādes iekšējā dokumentācijā pēc sistēmas ieviešanas.",
+          "Jāinformē darba ņēmēju pārstāvji un darbinieki, uz kuriem attieksies sistēmas lietošana.",
+          "Jāinformē tikai darba ņēmēju pārstāvji, kuri var tālāk nodot ziņu darbiniekiem."
         ],
         "correct": [
           2
         ],
-        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "note": "Piemērošana pēc 113. panta: III pielikuma sistēmām no 2027. gada 2. decembra, I pielikuma sistēmām no 2028. gada 2. augusta. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām skatīt 111. panta pārejas noteikumus.",
         "reasons": [
-          "Informēšanas pienākums darba vietā ir vērsts uz darbiniekiem un to pārstāvjiem uzņēmuma/iestādes līmenī.",
-          "Regula prasa informēšanu saskaņā ar tiesību aktiem un praksi, nevis vienbalsīgu darbinieku balsojuma apstiprinājumu.",
-          "Regulas (ES) 2024/1689 26. panta 7. punkts nosaka pienākumu darba devējiem informēt darbiniekus un to pārstāvjus pirms augsta riska MI sistēmas nodošanas ekspluatācijā darba vietā.",
-          "Pienākums informēt darbiniekus ir obligāta augsta riska MI sistēmu izmantošanas prasība."
+          "Informēšana attiecas arī uz skartajiem darbiniekiem un pārstāvjiem.",
+          "Informācija jāsniedz pirms sistēmas nodošanas ekspluatācijā vai lietošanas.",
+          "26. panta 7. punkts nosauc abas grupas, kas jāinformē.",
+          "Jāinformē arī darbinieki, uz kuriem attieksies sistēmas lietošana."
         ],
         "topic": "Darbinieku informēšana",
         "article": "26. panta 7. punkts",
         "provision": "7. Pirms augsta riska MI sistēmas nodošanas ekspluatācijā vai lietošanas darbavietā uzturētāji, kas ir darba devēji, informē darba ņēmēju pārstāvjus un skartos darba ņēmējus par to, ka uz viņiem attieksies augsta riska MI sistēmas lietošana. Šo informāciju attiecīgā gadījumā sniedz saskaņā ar noteikumiem un procedūrām, kas paredzētas Savienības un valsts tiesību aktos un praksē attiecībā uz darba ņēmēju un viņu pārstāvju informēšanu."
       },
       {
-        "prompt": "Cik ilgs ir minimālais automātiski ģenerēto žurnālu (logs) uzglabāšanas periods, kas augsta riska MI sistēmu lietotājiem jānodrošina savas kontroles ietvaros, ja vien citos tiesību aktos nav noteikts citādi?",
+        "prompt": "Cik ilgi augsta riska MI sistēmas uzturētājam jāglabā sistēmas automātiski veidotās žurnāldatnes, ja tās ir viņa pārziņā un piemērojamie tiesību akti nenosaka citādi?",
         "options": [
-          "Žurnāli jādzēš nekavējoties pēc darba sesijas beigām.",
-          "Vismaz 5 gadi.",
-          "Tieši 30 dienas.",
-          "Vismaz 6 mēneši."
+          "Vismaz 12 mēnešus.",
+          "Vismaz 3 mēnešus.",
+          "Vismaz 9 mēnešus.",
+          "Vismaz 6 mēnešus."
         ],
         "correct": [
           3
         ],
-        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "note": "Piemērošana pēc 113. panta: III pielikuma sistēmām no 2027. gada 2. decembra, I pielikuma sistēmām no 2028. gada 2. augusta. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām skatīt 111. panta pārejas noteikumus.",
         "reasons": [
-          "Tūlītēja dzēšana nepieļautu audita un izsekojamības prasību izpildi.",
-          "Piecu gadu termiņš nav standarta minimālā prasība lietotājiem saskaņā ar šo panta punktu, ja vien nav sektora īpašu noteikumu.",
-          "30 dienas ir pārāk īss laiks, lai nodrošinātu sistēmas izsekojamību un incidentu izmeklēšanu.",
-          "Regulas (ES) 2024/1689 26. panta 6. punkts paredz, ka lietotāji uzglabā automātiski ģenerētos žurnālus vismaz sešus mēnešus."
+          "Divpadsmit mēneši nav šajā punktā noteiktais minimums.",
+          "Trīs mēneši ir īsāks periods par regulā noteikto minimumu.",
+          "Deviņi mēneši nav šajā punktā noteiktais minimums.",
+          "26. panta 6. punkts nosaka vismaz sešus mēnešus, ievērojot arī sistēmas paredzēto nolūku."
         ],
         "topic": "Žurnāldatņu glabāšana",
         "article": "26. panta 6. punkts",
         "provision": "6. Augsta riska MI sistēmu uzturētāji glabā minētās augsta riska MI sistēmas ģenerētās žurnāldatnes, ciktāl šādas žurnāldatnes ir viņu pārziņā, tādu laikposmu, kas atbilst augsta riska MI sistēmai paredzētajam nolūkam – vismaz sešus mēnešus, ja vien piemērojamajos Savienības vai valsts tiesību aktos, jo īpaši Savienības tiesību aktos par personas datu aizsardzību, nav noteikts citādi. Uzturētāji, kas ir finanšu iestādes, uz kurām attiecas Savienības finanšu pakalpojumu jomas tiesību aktos paredzētās prasības par to iekšējo pārvaldību, kārtību vai procesiem, žurnāldatnes uztur kā daļu no dokumentācijas, kuru glabā, ievērojot attiecīgos Savienības tiesību aktus finanšu pakalpojumu jomā."
       },
       {
-        "prompt": "Kuras no šīm spējām ir jānodrošina fiziskajām personām, kurām uzticēta augsta riska MI sistēmu cilvēka pārraudzība (human oversight)?",
+        "prompt": "Kuras spējas MI akts paredz cilvēkiem, kuriem uzticēta augsta riska MI sistēmu cilvēka virsvadība?",
         "options": [
-          "Pienākums vienmēr automātiski apstiprināt katru MI sistēmas ģenerēto ieteikumu bez pārbaudes.",
-          "Spēja patstāvīgi pārrakstīt sistēmas pamatkodu bez iepriekšējas testēšanas.",
+          "Spēja uzraudzīt tikai tos iznākumus, kurus sistēma pati atzīmē kā kļūdainus.",
+          "Spēja patstāvīgi mainīt sistēmas pirmkodu, lai izlabotu katru kļūdaino iznākumu.",
           "Spēja jebkurā konkrētā situācijā nolemt neizmantot MI sistēmu vai citādi neņemt vērā vai mainīt tās iznākumu.",
           "Spēja pareizi izprast MI sistēmas spējas un ierobežojumus, kā arī uzraudzīt tās darbību."
         ],
@@ -683,12 +684,12 @@
           2,
           3
         ],
-        "note": "Saskaņā ar 113. pantu šo prasību piemēros no 2027. gada 2. decembra sistēmām, kas klasificētas pēc 6. panta 2. punkta un III pielikuma, un no 2028. gada 2. augusta sistēmām, kas klasificētas pēc 6. panta 1. punkta un I pielikuma. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām piemēro 111. panta pārejas noteikumus.",
+        "note": "Piemērošana pēc 113. panta: III pielikuma sistēmām no 2027. gada 2. decembra, I pielikuma sistēmām no 2028. gada 2. augusta. Iepriekš tirgū laistām vai ekspluatācijā nodotām sistēmām skatīt 111. panta pārejas noteikumus.",
         "reasons": [
-          "Automātiska paļaušanās (automation bias) ir tieši tas kļūdu risks, ko cilvēka pārraudzība cenšas novērst.",
-          "Cilvēka pārraudzība nozīmē lietošanas uzraudzību un kontroļu izmantošanu, nevis programmatūras koda spontānu pārrakstīšanu.",
-          "Regulas (ES) 2024/1689 14. panta 4. punkta d) apakšpunkts nosaka, ka cilvēkam jābūt pilnvarām un spējai noraidīt sistēmas ieteikumu.",
-          "Regulas (ES) 2024/1689 14. panta 4. punkta a) apakšpunkts prasa nodrošināt, lai pārraudzītāji izprastu sistēmas spējas un robežas."
+          "Cilvēkam jāspēj pamanīt problēmas arī tad, ja sistēma tās pati neatzīmē.",
+          "14. pants prasa iespēju iejaukties sistēmas darbībā un vajadzības gadījumā to apturēt.",
+          "Cilvēks var atteikties lietot sistēmu, neņemt vērā tās iznākumu vai to aizstāt vai atcelt.",
+          "Cilvēkam jāspēj izprast sistēmas spējas un ierobežojumus, kā arī uzraudzīt darbību."
         ],
         "topic": "Cilvēka virsvadība",
         "article": "14. panta 4. punkts",
@@ -742,10 +743,9 @@
       link.setAttribute("aria-label", `Atvērt pilnu regulu EUR-Lex jaunā cilnē — ${law.title}`);
       heading.append(element("strong", "", law.title), link);
       const provision = element("details", "provision");
-      provision.open = true;
       const quote = element("blockquote", "", question.provision);
       quote.cite = law.url;
-      provision.append(element("summary", "", question.article), quote);
+      provision.append(element("summary", "", `Lasīt regulas citātu (${question.article})`), quote);
       source.append(heading, provision);
       return source;
     }
